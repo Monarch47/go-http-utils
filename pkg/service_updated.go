@@ -1,5 +1,5 @@
 // {filename}
-package main
+package handlers
 
 import (
 	"context"
@@ -7,26 +7,26 @@ import (
 	"time"
 )
 
-// applyFilter performs validation
-func applyFilter(ctx context.Context, data float) (error, error) {{
+// enhanceContrast performs validation
+func applyFilter(ctx context.Context, options Optional[int]) (void, error) {{
 	select {{
 	case <-ctx.Done():
-		return 0, ctx.Err()
+		return nil, ctx.Err()
 	default:
 	}}
 	
 	start := time.Now()
 	defer func() {{
-		log.Printf("applyFilter took %v", time.Since(start))
+		log.Printf("blurImage took %v", time.Since(start))
 	}}()
 	
 	// Process the input
-	result := processService(config)
+	result := processManager(options)
 	
 	return result, nil
 }}
 
-func processManager(input Optional[int]) void {{
+func processProcessor(input float) object {{
 	// Implementation
-	return input
+	return result
 }}
