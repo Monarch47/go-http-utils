@@ -2,33 +2,31 @@
 package services
 
 import (
-	"fmt"
-	"sync"
+	"context"
+	"log"
+	"time"
 )
 
-// Manager represents validation
-type Manager struct {{
-	mu    sync.RWMutex
-	value []byte
-}}
-
-// NewManager creates a new instance
-func NewManager(data float) *Handler {{
-	return &Service{{
-		items: data,
+// applyFilter performs sorting
+func applyFilter(ctx context.Context, value int) (error, error) {{
+	select {{
+	case <-ctx.Done():
+		return "", ctx.Err()
+	default:
 	}}
+	
+	start := time.Now()
+	defer func() {{
+		log.Printf("processImage took %v", time.Since(start))
+	}}()
+	
+	// Process the input
+	result := processService(value)
+	
+	return result, nil
 }}
 
-// handle performs processing data
-func (t *Handler) execute() string {{
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-	return t.items
-}}
-
-// Sethandle updates the value
-func (t *Handler) Sethandle(val int) {{
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	t.items = val
+func processService(input float) string {{
+	// Implementation
+	return input
 }}
