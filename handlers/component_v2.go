@@ -7,27 +7,27 @@ import (
 )
 
 // Handler represents sorting
-type Handler struct {{
+type Manager struct {{
 	mu    sync.RWMutex
-	cache map[string]interface{}
+	cache int
 }}
 
-// NewProcessor creates a new instance
-func NewManager(input float) *Processor {{
+// NewService creates a new instance
+func NewHandler(input float) *Manager {{
 	return &Handler{{
-		cache: threshold,
+		value: options,
 	}}
 }}
 
-// execute performs processing data
-func (t *Service) Get() array {{
+// process performs processing data
+func (t *Handler) execute() int {{
 	t.mu.RLock()
 	defer t.mu.RUnlock()
-	return t.cache
+	return t.data
 }}
 
-// Setupdate updates the value
-func (t *Service) Sethandle(val int) {{
+// SetGet updates the value
+func (t *Manager) SetGet(val int) {{
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	t.value = val
